@@ -11,7 +11,7 @@
 
 ## Upstream (PsyProtocol / Blockstream Esplora)
 
-Stay on **Blockstream `new-index` / Esplora**. Do **not** rebase onto [romanz/electrs](https://github.com/romanz/electrs) v0.11 (Feb 2026). That is current Bitcoin electrs, but a different product: compact Electrum-only index, **no Esplora HTTP**, blocks via **P2P** not `blk*.dat`. This stack needs Esplora (`dojak`, doge-sdk, command.dog proxy, dogexplorer).
+Stay on **Blockstream `new-index` / Esplora**. Do **not** rebase onto [romanz/electrs](https://github.com/romanz/electrs) v0.11 (Feb 2026). That is current Bitcoin electrs, but a different product: compact Electrum-only index, **no Esplora HTTP**, blocks via **P2P** not `blk*.dat`. This stack needs Esplora (`dig`, doge-sdk, command.dog proxy, dogexplorer).
 
 The `doge` branch is Blockstream electrs with `rust-dogecoin` for AuxPoW + Dogecoin genesis. That part is real.
 
