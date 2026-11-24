@@ -117,9 +117,35 @@ function Write-ElectrsPreflight {
 
 Write-ElectrsPreflight
 
+function Get-PortOwner([int] $Port) {
+    try {
+        $conn = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+    } catch {
+        return $null
+    }
+    if (-not $conn) { return $null }
+    try {
+        return Get-Process -Id $conn.OwningProcess -ErrorAction Stop
+    } catch {
+        return $null
+    }
+}
+
+$owners = @()
+foreach ($owner in @((Get-PortOwner $electrumPort), (Get-PortOwner $httpPort))) {
+    if ($null -ne $owner) { $owners += $owner }
+}
+$foreign = @($owners | Where-Object { $_.ProcessName -ne 'electrs' } | Sort-Object Id -Unique)
+if ($foreign.Count -gt 0) {
+    $names = ($foreign | ForEach-Object { "$($_.ProcessName) pid $($_.Id)" }) -join ', '
+    Write-Error "Electrum :$electrumPort or HTTP :$httpPort is held by $names, not electrs. Refusing to report electrs as already running. This script does not stop that process or Dogecoin Core."
+}
+
 $existing = Get-Process -Name electrs -ErrorAction SilentlyContinue
-if ($existing -or (Test-PortListen $electrumPort) -or (Test-PortListen $httpPort)) {
-    Write-Host "electrs-doge already running (Electrum :$electrumPort / HTTP :$httpPort) pid=$($existing.Id)" -ForegroundColor DarkGray
+if ($existing -or $owners.Count -gt 0) {
+    $pids = @($existing | ForEach-Object { $_.Id }) -join ','
+    Write-Host "electrs-doge already running (Electrum :$electrumPort / HTTP :$httpPort) pid=$pids" -ForegroundColor DarkGray
     if ($existing -and (Test-Path -LiteralPath $daemonSrc) -and (Test-Path -LiteralPath $exe)) {
         $exeTime = (Get-Item -LiteralPath $exe).LastWriteTime
         $srcTime = (Get-Item -LiteralPath $daemonSrc).LastWriteTime
