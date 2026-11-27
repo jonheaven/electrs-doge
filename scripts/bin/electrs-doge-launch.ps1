@@ -265,9 +265,13 @@ if ($Logged) {
     & $exe @electrsArgs
     Pop-Location
 } else {
+    $quick = Join-Path $env:USERPROFILE 'bin\dogestack-no-quickedit.ps1'
+    $consoleBat = Join-Path $env:USERPROFILE 'bin\dogestack-console.bat'
+    if (Test-Path -LiteralPath $quick) { & $quick -Title 'electrs-doge' -ExePath $exe }
+    $lead = if (Test-Path -LiteralPath $consoleBat) { "call `"$consoleBat`" & " } else { '' }
     Start-Process -FilePath 'cmd.exe' -ArgumentList @(
         '/k',
-        "cd /d `"$repo`" && title electrs-doge && `"$exe`" $argLine"
+        "${lead}cd /d `"$repo`" && title electrs-doge && `"$exe`" $argLine"
     ) -WindowStyle Normal
     Write-Host 'Launched electrs-doge in a new window.' -ForegroundColor Green
 }
