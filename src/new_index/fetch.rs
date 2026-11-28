@@ -277,7 +277,9 @@ fn read_next_raw_block(
             return None;
         }
         let block_size = u32::from_le_bytes(szb);
-        if block_size == 0 || block_size > DOGE_MAX_BLOCK_BYTES {
+        // Under 80 bytes is not a header. A size of 1–3 used to panic on the
+        // 4-byte peek copy below when a blk file was truncated or padded.
+        if block_size < 80 || block_size > DOGE_MAX_BLOCK_BYTES {
             return None;
         }
         // Core WriteBlockToDisk ftell failure: magic+size written, body missing.
