@@ -11,7 +11,7 @@
 
 ## Upstream (PsyProtocol / Blockstream Esplora)
 
-Stay on **Blockstream `new-index` / Esplora**. Do **not** rebase onto [romanz/electrs](https://github.com/romanz/electrs) v0.11 (Feb 2026). That is current Bitcoin electrs, but a different product: compact Electrum-only index, **no Esplora HTTP**, blocks via **P2P** not `blk*.dat`. This stack needs Esplora (`dig`, doge-sdk, command.dog proxy, dogexplorer).
+Stay on **Blockstream `new-index` / Esplora**. Do **not** rebase onto [romanz/electrs](https://github.com/romanz/electrs) v0.11 (Feb 2026). That is current Bitcoin electrs, but a different product: compact Electrum-only index, **no Esplora HTTP**, blocks via **P2P** not `blk*.dat`. This stack needs Esplora (`wow`, doge-sdk, command.dog proxy, dogexplorer).
 
 The `doge` branch is Blockstream electrs with `rust-dogecoin` for AuxPoW + Dogecoin genesis. That part is real.
 
@@ -116,7 +116,7 @@ Launch binds localhost only (`127.0.0.1`). `0.0.0.0` or `::` in `ELECTRS_HTTP_AD
 
 `GET http://127.0.0.1:3003/blocks/tip/height` returns the indexed header tip as a plain integer.
 
-UTXO callers (dogex, command.dog, dogebot) treat electrs as ready only when that height is within **6 blocks** of Core `getblockcount` (`electrs + 6 >= core`). A listening port is not the signal. Until the height is that close, those callers keep MyDoge or Core `listunspent` / `scantxoutset`.
+UTXO callers (dogex, command.dog, wowtui) treat electrs as ready only when that height is within **6 blocks** of Core `getblockcount` (`electrs + 6 >= core`). A listening port is not the signal. Until the height is that close, those callers keep MyDoge or Core `listunspent` / `scantxoutset`.
 - Index DB: `%DOGECOIN_DATA_DIR%\electrs` (default `F:\DogecoinData\electrs`) — read Core blocks/RPC only; never stop Core
 - Logs: `F:\DogecoinData\dogestack\logs\electrs-doge.log`
 
